@@ -1,6 +1,14 @@
 # Dagger MCP Server
 
-An MCP (Model Context Protocol) server that exposes Dagger CI/CD capabilities as tools for AI assistants.
+A small Rust program that acts as an MCP (Model Context Protocol) server, so AI coding assistants can call Dagger CI/CD operations as tools. It is a single binary built on the `rmcp` library and talks to MCP clients over stdin/stdout.
+
+The crate is at version 0.1.0 and is early-stage.
+
+## What it does
+
+MCP is a protocol that lets an AI client discover and call "tools" exposed by a separate program. This server bridges that protocol to Dagger, a container-based CI/CD engine driven from code. In Dagger terms, a module is a directory of pipeline functions that you call by name.
+
+You do not need to write any extra code to use it: build the binary, point your MCP client's command field at it, and the tools below become available to the assistant.
 
 ## Tools Provided
 
@@ -15,20 +23,24 @@ An MCP (Model Context Protocol) server that exposes Dagger CI/CD capabilities as
 | `dagger_init` | Initialize a new Dagger module |
 | `dagger_go` | Run Dagger with a Go module |
 
+For the exact arguments each tool accepts, read `src/main.rs`, which is the only source file in the crate and the authoritative reference.
+
+## Prerequisites
+
+- [Dagger CLI](https://docs.dagger.io/install) installed, with the `dagger` executable reachable on `PATH`. Confirm with `dagger version` before configuring any MCP client.
+- A Rust toolchain. The crate uses edition 2021, so a recent stable release is expected.
+
 ## Installation
 
-### From Source
-
 ```bash
-git clone https://github.com/user/dagger-mcp-server.git
+git clone https://github.com/awdemos/dagger-mcp-server.git
 cd dagger-mcp-server
 cargo install --path .
 ```
 
-### Prerequisites
+`cargo install` places the `dagger-mcp-server` binary in your cargo bin directory (usually `~/.cargo/bin`). If that directory is not on the `PATH` used by your MCP client, reference the absolute path to the binary in the client config instead.
 
-- [Dagger CLI](https://docs.dagger.io/install) installed
-- Rust 1.70+
+Note: the `repository` field in `Cargo.toml` still points at a placeholder URL. It does not affect building or running locally.
 
 ## Usage with MCP Clients
 
@@ -50,7 +62,7 @@ Add to `~/.config/opencode/opencode.json`:
 
 ### Claude Desktop
 
-Add to Claude Desktop config:
+Add to the Claude Desktop config:
 
 ```json
 {
@@ -64,7 +76,7 @@ Add to Claude Desktop config:
 
 ### Cursor
 
-Add to Cursor MCP settings:
+Add to the Cursor MCP settings:
 
 ```json
 {
@@ -78,21 +90,19 @@ Add to Cursor MCP settings:
 
 ## Example Usage
 
-Once configured, your AI assistant can:
+Sample prompts, once the server is registered:
 
 ```
-# Check Dagger version
 "What version of Dagger is installed?"
 
-# List functions in a module
 "Show me the available functions in ./my-dagger-module"
 
-# Run a Dagger function
 "Run the 'build' function in the ./ci module"
 
-# Build and push an image
 "Build using the 'container' function and push to ghcr.io/myorg/myapp:v1"
 ```
+
+What the assistant can actually do depends on the tools registered in `src/main.rs`.
 
 ## Development
 
@@ -100,14 +110,13 @@ Once configured, your AI assistant can:
 # Build
 cargo build
 
-# Run locally (stdio mode)
+# Run locally (stdio mode: reads requests on stdin, writes responses on stdout)
 cargo run
 
-# Test with Dagger
+# Check that Dagger itself works
 dagger version
-cargo run
 ```
 
 ## License
 
-MIT
+MIT. See `LICENSE`.
