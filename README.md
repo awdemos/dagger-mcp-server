@@ -60,9 +60,9 @@ Add to `~/.config/opencode/opencode.json`:
 }
 ```
 
-### Claude Desktop
+### Assistant Desktop
 
-Add to the Claude Desktop config:
+Add to the Assistant Desktop config:
 
 ```json
 {
