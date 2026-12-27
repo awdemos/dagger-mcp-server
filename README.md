@@ -1,9 +1,9 @@
 # Dagger MCP Server
 
 <!-- product-intro-video -->
-<a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4"><img src="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-preview.gif" alt="Dagger MCP Server intro video preview (click for full video with sound)" width="100%"></a>
+<a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4?v=3"><img src="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-preview.gif?v=3" alt="Dagger MCP Server intro video preview (click for full video with sound)" width="100%"></a>
 
-<p align="center"><a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-poster.jpg">Poster image</a></p>
+<p align="center"><a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4?v=3">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-poster.jpg?v=3">Poster image</a></p>
 <!-- /product-intro-video -->
 
 
