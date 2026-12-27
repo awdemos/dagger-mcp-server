@@ -1,5 +1,12 @@
 # Dagger MCP Server
 
+<!-- product-intro-video -->
+<a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4"><img src="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-preview.gif" alt="Dagger MCP Server intro video preview (click for full video with sound)" width="100%"></a>
+
+<p align="center"><a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-intro.mp4">Watch or download the intro video with sound (MP4)</a> | <a href="https://github.com/awdemos/dagger-mcp-server/releases/download/intro-video/awdemos-dagger-mcp-server-poster.jpg">Poster image</a></p>
+<!-- /product-intro-video -->
+
+
 A small Rust program that acts as an MCP (Model Context Protocol) server, so AI coding assistants can call Dagger CI/CD operations as tools. It is a single binary built on the `rmcp` library and talks to MCP clients over stdin/stdout.
 
 The crate is at version 0.1.0 and is early-stage.
