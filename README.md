@@ -1,5 +1,7 @@
 # Dagger MCP Server
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 A small Rust program that acts as an MCP (Model Context Protocol) server, so AI coding assistants can call Dagger CI/CD operations as tools. It is a single binary built on the `rmcp` library and talks to MCP clients over stdin/stdout.
 
 The crate is at version 0.1.0 and is early-stage.
